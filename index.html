@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Park Atelier</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Interactive isometric theme park simulation"></canvas>
+
+      <aside class="hud panel">
+        <div class="brand">
+          <img src="/assets/sprites/icon_ride.png" alt="" />
+          <div>
+            <strong>Park Atelier</strong>
+            <span id="seasonLabel">Spring morning</span>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div><span>Money</span><b id="money">$2,400</b></div>
+          <div><span>Guests</span><b id="guests">0</b></div>
+          <div><span>Happy</span><b id="happy">82%</b></div>
+          <div><span>Clean</span><b id="clean">100%</b></div>
+          <div><span>Rating</span><b id="rating">1.0</b></div>
+          <div><span>Growth</span><b id="growth">0%</b></div>
+        </div>
+        <div class="meters">
+          <label>Park buzz <span id="buzzText">quiet</span></label>
+          <div class="bar"><i id="buzzBar"></i></div>
+          <label>Guest flow <span id="flowText">warming up</span></label>
+          <div class="bar blue"><i id="flowBar"></i></div>
+        </div>
+      </aside>
+
+      <nav class="toolbar panel" aria-label="Build tools">
+        <button class="tool active" data-tool="path" data-testid="tool-path" title="Place paths"><img src="/assets/sprites/tile_paver.png" alt="" /><span>Path</span><small>$12</small></button>
+        <button class="tool" data-tool="remove" data-testid="tool-remove" title="Remove objects"><img src="/assets/sprites/icon_gear.png" alt="" /><span>Remove</span><small>refund</small></button>
+        <button class="tool" data-tool="carousel" data-testid="tool-carousel" title="Carousel"><img src="/assets/sprites/carousel.png" alt="" /><span>Carousel</span><small>$320</small></button>
+        <button class="tool" data-tool="ferris" data-testid="tool-ferris" title="Ferris wheel"><img src="/assets/sprites/ferris.png" alt="" /><span>Wheel</span><small>$480</small></button>
+        <button class="tool" data-tool="teacups" data-testid="tool-teacups" title="Teacups"><img src="/assets/sprites/teacups.png" alt="" /><span>Teacups</span><small>$380</small></button>
+        <button class="tool" data-tool="coaster" data-testid="tool-coaster" title="Mini coaster"><img src="/assets/sprites/coaster_station.png" alt="" /><span>Coaster</span><small>$680</small></button>
+        <button class="tool" data-tool="food" data-testid="tool-food" title="Food stall"><img src="/assets/sprites/food.png" alt="" /><span>Food</span><small>$180</small></button>
+        <button class="tool" data-tool="drink" data-testid="tool-drink" title="Drink stand"><img src="/assets/sprites/drink.png" alt="" /><span>Drink</span><small>$150</small></button>
+        <button class="tool" data-tool="restroom" data-testid="tool-restroom" title="Restroom"><img src="/assets/sprites/restroom.png" alt="" /><span>Restroom</span><small>$220</small></button>
+        <button class="tool" data-tool="tree" data-testid="tool-tree" title="Trees"><img src="/assets/sprites/tree_round.png" alt="" /><span>Trees</span><small>$35</small></button>
+        <button class="tool" data-tool="flowers" data-testid="tool-flowers" title="Flowers"><img src="/assets/sprites/flower_box.png" alt="" /><span>Flowers</span><small>$28</small></button>
+        <button class="tool" data-tool="decor" data-testid="tool-decor" title="Decor"><img src="/assets/sprites/balloons.png" alt="" /><span>Decor</span><small>$45</small></button>
+      </nav>
+
+      <section class="inspector panel">
+        <div class="inspector-title">
+          <img id="inspectIcon" src="/assets/sprites/gate.png" alt="" />
+          <div>
+            <strong id="inspectName">Grand Gate</strong>
+            <span id="inspectType">Entrance and guest source</span>
+          </div>
+        </div>
+        <div id="inspectBody" class="inspect-body"></div>
+        <div class="actions">
+          <button id="cleanButton" data-testid="clean-button" type="button"><img src="/assets/sprites/icon_broom.png" alt="" />Sweep</button>
+          <button id="pauseButton" data-testid="pause-button" type="button"><img src="/assets/sprites/icon_gear.png" alt="" />Pause</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status">Build paths from the gate, then add rides beside them.</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
